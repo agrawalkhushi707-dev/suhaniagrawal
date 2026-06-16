@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Suhani Agrawal | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Scroll Progress Bar */
+
+#progress{
+    position:fixed;
+    top:0;
+    left:0;
+    width:0;
+    height:4px;
+    background:linear-gradient(to right,#c77dff,silver);
+    z-index:9999;
+}
+
+/* Mouse Glow */
+
+.cursor-glow{
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:rgba(199,125,255,0.12);
+    border-radius:50%;
+    filter:blur(90px);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:-1;
+}
+
+/* Background */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-3;
+}
+
+.blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(130px);
+    animation:float 10s infinite ease-in-out;
+}
+
+.blob1{
+    width:350px;
+    height:350px;
+    background:#7b2cbf;
+    top:5%;
+    left:5%;
+}
+
+.blob2{
+    width:300px;
+    height:300px;
+    background:#c77dff;
+    bottom:10%;
+    right:5%;
+}
+
+.blob3{
+    width:250px;
+    height:250px;
+    background:silver;
+    top:45%;
+    left:45%;
+    opacity:.15;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-50px);
+    }
+}
+
+/* Grid */
+
+.grid-bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:60px 60px;
+    z-index:-2;
+}
+
+/* Navbar */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(20px);
+    background:rgba(0,0,0,.4);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    z-index:1000;
+}
+
+.logo{
+    font-size:35px;
+    font-weight:700;
+    color:#c77dff;
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:silver;
+    transition:.4s;
+}
+
+nav a:hover{
+    color:#c77dff;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero h1{
+    font-size:80px;
+    line-height:1.1;
+    background:linear-gradient(to right,silver,#c77dff);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:0 0 40px rgba(199,125,255,.4);
+}
+
+.hero h2{
+    margin-top:20px;
+    color:silver;
+    font-weight:400;
+}
+
+.hero p{
+    color:#bdbdbd;
+    margin-top:25px;
+    font-size:18px;
+    line-height:1.8;
+    max-width:800px;
+}
+
+/* Buttons */
+
+.buttons{
+    margin-top:45px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    margin:10px;
+    text-decoration:none;
+    border-radius:50px;
+    background:#7b2cbf;
+    color:white;
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 30px #c77dff;
+}
+
+.outline{
+    background:transparent;
+    border:1px solid silver;
+}
+
+/* Sections */
+
+section{
+    padding:120px 10%;
+}
+
+.title{
+    text-align:center;
+    font-size:45px;
+    color:#c77dff;
+    margin-bottom:60px;
+}
+
+/* Cards */
+
+.grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.08);
+    transition:.5s;
+}
+
+.card:hover{
+    transform:translateY(-15px);
+    box-shadow:
+    0 0 40px rgba(199,125,255,.3);
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+    background:
+    linear-gradient(
+    transparent,
+    rgba(255,255,255,.08),
+    transparent);
+    transform:rotate(45deg);
+}
+
+.card:hover::before{
+    animation:shine 1.5s;
+}
+
+@keyframes shine{
+    from{
+        left:-50%;
+    }
+    to{
+        left:120%;
+    }
+}
+
+.card h3{
+    color:silver;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#d0d0d0;
+    line-height:1.8;
+}
+
+/* Skills */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+}
+
+.skill{
+    padding:15px 30px;
+    border-radius:50px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    transition:.4s;
+}
+
+.skill:hover{
+    background:#7b2cbf;
+    transform:scale(1.1);
+}
+
+/* Contact */
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    color:#d0d0d0;
+    margin:20px;
+    font-size:18px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+    gap:20px;
+}
+
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.hero h1{
+    font-size:50px;
+}
+
+.title{
+    font-size:35px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="cursor-glow"></div>
+
+<div class="background">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+</div>
+
+<div class="grid-bg"></div>
+
+<nav class="navbar">
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>Suhani Agrawal</h1>
+
+<h2 id="typing"></h2>
+
+<p>
+BBA Graduate from Christ University with experience in
+Operations, Corporate Relations, Entrepreneurship,
+Leadership and Business Strategy.
+</p>
+
+<div class="buttons">
+<a href="#contact" class="btn">Let's Connect</a>
+<a href="#" class="btn outline">Download Resume</a>
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title">About Me</h2>
+
+<div class="card">
+<p>
+I am a business enthusiast who enjoys solving problems,
+building relationships and leading initiatives. My interests
+lie in strategy, entrepreneurship and creating meaningful
+impact through innovation and collaboration.
+</p>
+</div>
+
+</section>
+
+<section id="experience">
+
+<h2 class="title">Experience</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Operations Intern</h3>
+<p>Kustodian.Life</p>
+</div>
+
+<div class="card">
+<h3>Corporate Relations Intern</h3>
+<p>MyCaptain</p>
+</div>
+
+<div class="card">
+<h3>Student Success Intern</h3>
+<p>MyCaptain</p>
+</div>
+
+<div class="card">
+<h3>Sales & Marketing Intern</h3>
+<p>Leadershala</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="title">Projects</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Fintech Research Project</h3>
+<p>
+Studied how fintech firms disrupted banking services and
+compared offerings of banks and fintech startups.
+</p>
+</div>
+
+<div class="card">
+<h3>Entrepreneurship Development Project</h3>
+<p>
+Designed an app for food pre-ordering and table booking
+for students.
+</p>
+</div>
+
+<div class="card">
+<h3>Industry Review Project</h3>
+<p>
+Conducted a comparative analysis of companies in the
+audiobook industry.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="leadership">
+
+<h2 class="title">Leadership</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Head of Entrepreneurship Cell</h3>
+<p>
+Built a community of 50+ student entrepreneurs and
+organized workshops and networking events.
+</p>
+</div>
+
+<div class="card">
+<h3>Event Head – Human Resources</h3>
+<p>
+Led national-level business events and coordinated case
+study competitions.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="title">Skills</h2>
+
+<div class="skills">
+
+<div class="skill">MS Office</div>
+<div class="skill">Canva</div>
+<div class="skill">Leadership</div>
+<div class="skill">Business Strategy</div>
+<div class="skill">Negotiation</div>
+<div class="skill">Communication</div>
+<div class="skill">Problem Solving</div>
+<div class="skill">Entrepreneurship</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="title">Contact</h2>
+
+<div class="contact">
+
+<p>📧 suhaniagrawal1703@gmail.com</p>
+<p>💼 linkedin.com/in/suhaniagr</p>
+
+<a href="mailto:suhaniagrawal1703@gmail.com" class="btn">
+Get In Touch
+</a>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Suhani Agrawal • Designed with 💜
+</footer>
+
+<script>
+
+/* Typing Animation */
+
+const words = [
+"Business Enthusiast",
+"Aspiring MBA Candidate",
+"Future Business Leader",
+"Operations Strategist"
+];
+
+let i = 0;
+let j = 0;
+let current = "";
+let deleting = false;
+
+function type(){
+
+current = words[i];
+
+if(!deleting){
+document.getElementById("typing").innerHTML =
+current.substring(0,j++);
+}else{
+document.getElementById("typing").innerHTML =
+current.substring(0,j--);
+}
+
+if(j === current.length + 1){
+deleting = true;
+setTimeout(type,1000);
+return;
+}
+
+if(j === 0){
+deleting = false;
+i = (i + 1) % words.length;
+}
+
+setTimeout(type,deleting ? 60 : 100);
+
+}
+
+type();
+
+/* Progress Bar */
+
+window.addEventListener("scroll",()=>{
+
+let winScroll =
+document.documentElement.scrollTop;
+
+let height =
+document.documentElement.scrollHeight -
+document.documentElement.clientHeight;
+
+document.getElementById("progress").style.width =
+(winScroll/height)*100 + "%";
+
+});
+
+/* Cursor Glow */
+
+const glow =
+document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove",e=>{
+
+glow.style.left = e.clientX + "px";
+glow.style.top = e.clientY + "px";
+
+});
+
+</script>
+
+</body>
+</html>
